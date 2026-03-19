@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Job Hub Pro</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<header class="bg-blue-700 text-white p-5 shadow-lg">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold">🎓 Student Job Hub</h1>
+    <nav class="space-x-6">
+      <a href="#" class="hover:underline">Trang chủ</a>
+      <a href="#jobs" class="hover:underline">Việc làm</a>
+      <a href="#companies" class="hover:underline">Doanh nghiệp</a>
+      <a href="#blog" class="hover:underline">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="bg-gradient-to-r from-blue-500 to-blue-700 text-white py-16 text-center">
+  <h2 class="text-4xl font-bold mb-4">Tìm việc làm thêm uy tín</h2>
+  <p class="text-lg mb-6">Kết nối sinh viên với doanh nghiệp chất lượng</p>
+
+  <input id="search" type="text" placeholder="Tìm việc..." 
+    class="p-3 rounded w-80 text-black">
+</section>
+
+<!-- JOB LIST -->
+<section class="max-w-6xl mx-auto py-10">
+  <h2 class="text-2xl font-bold mb-6" id="jobs">🔥 Việc làm nổi bật</h2>
+  <div id="jobList" class="grid md:grid-cols-3 gap-6"></div>
+</section>
+
+<!-- COMPANY LIST -->
+<section class="max-w-6xl mx-auto py-10">
+  <h2 class="text-2xl font-bold mb-6" id="companies">🏢 Doanh nghiệp uy tín</h2>
+  <div id="companyList" class="grid md:grid-cols-3 gap-6"></div>
+</section>
+
+<!-- BLOG -->
+<section class="max-w-6xl mx-auto py-10" id="blog">
+  <h2 class="text-2xl font-bold mb-6">📰 Blog</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <div class="bg-white p-5 rounded-2xl shadow">
+      <h3 class="font-semibold">Cách tránh lừa đảo khi xin việc</h3>
+      <p class="text-sm text-gray-600 mt-2">Những dấu hiệu nhận biết công ty fake...</p>
+    </div>
+
+    <div class="bg-white p-5 rounded-2xl shadow">
+      <h3 class="font-semibold">Top job cho sinh viên</h3>
+      <p class="text-sm text-gray-600 mt-2">Danh sách việc làm hot nhất...</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-blue-700 text-white text-center p-5">
+  © 2026 Student Job Hub
+</footer>
+
+<script>
+const jobs = [
+  { title: "Nhân viên Circle K", company: "Circle K", salary: "20k/h" },
+  { title: "Gia sư tiếng Anh", company: "EduCenter", salary: "150k/buổi" },
+  { title: "CTV Marketing", company: "FPT", salary: "3tr/tháng" }
+];
+
+const companies = [
+  { name: "FPT Software", field: "Công nghệ" },
+  { name: "VinGroup", field: "Tập đoàn" },
+  { name: "Shopee", field: "Thương mại điện tử" }
+];
+
+const jobList = document.getElementById("jobList");
+const companyList = document.getElementById("companyList");
+
+function renderJobs(list) {
+  jobList.innerHTML = "";
+  list.forEach(job => {
+    jobList.innerHTML += `
+      <div class="bg-white p-5 rounded-2xl shadow hover:shadow-xl transition">
+        <h3 class="font-bold text-lg">${job.title}</h3>
+        <p class="text-gray-600">${job.company}</p>
+        <p class="text-blue-600 font-semibold">${job.salary}</p>
+        <button class="mt-3 bg-blue-600 text-white px-4 py-2 rounded">Ứng tuyển</button>
+      </div>
+    `;
+  });
+}
+
+function renderCompanies() {
+  companies.forEach(c => {
+    companyList.innerHTML += `
+      <div class="bg-white p-5 rounded-2xl shadow">
+        <h3 class="font-bold">${c.name}</h3>
+        <p class="text-gray-600">${c.field}</p>
+      </div>
+    `;
+  });
+}
+
+// search
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("input", () => {
+  const keyword = searchInput.value.toLowerCase();
+  const filtered = jobs.filter(j => j.title.toLowerCase().includes(keyword));
+  renderJobs(filtered);
+});
+
+renderJobs(jobs);
+renderCompanies();
+</script>
+
+</body>
+</html>
